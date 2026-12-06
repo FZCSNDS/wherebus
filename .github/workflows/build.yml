@@ -29,10 +29,14 @@ jobs:
             "$SDK_ROOT/cmdline-tools/latest/bin/sdkmanager" "ndk;27.2.12479018"
             NDK_DIR="$SDK_ROOT/ndk/27.2.12479018"
           fi
+          LLVM_BIN="$NDK_DIR/toolchains/llvm/prebuilt/linux-x86_64/bin"
           echo "ANDROID_HOME=$SDK_ROOT" >> "$GITHUB_ENV"
           echo "ANDROID_SDK_ROOT=$SDK_ROOT" >> "$GITHUB_ENV"
           echo "ANDROID_NDK_HOME=$NDK_DIR" >> "$GITHUB_ENV"
+          echo "AR=$LLVM_BIN/llvm-ar" >> "$GITHUB_ENV"
+          echo "TARGET_AR=$LLVM_BIN/llvm-ar" >> "$GITHUB_ENV"
           echo "Using SDK: $SDK_ROOT"
+          echo "Using NDK: $NDK_DIR"
           echo "Using NDK: $NDK_DIR"
 
       - name: Install Rust & Android targets
